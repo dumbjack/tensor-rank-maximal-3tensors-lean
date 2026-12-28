@@ -1,0 +1,113 @@
+version: v0.4
+project:
+  name: Maximal Complex CP Rank of 3-Tensors in Lean 4
+  description: "Unified Lean 4 / Mathlib formalization proving four maximal complex
+    CP rank theorems for 3-tensors from Friedland (2012, arXiv:0805.3777) and
+    Bruzda-Friedland-Zyczkowski (2024): square slices m x n x n, two-slice
+    2 x m x n, 3 x 3 x 3, and near-full m x n x (mn - u) tensors."
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.RA
+  - math.AG
+  msc2020:
+  - 15A69
+  - 14N07
+sources:
+- title: On the generic and typical ranks of 3-tensors
+  authors:
+  - Shmuel Friedland
+  location: Linear Algebra and its Applications, Vol. 436, pp. 478-497 (2012), https://doi.org/10.1016/j.laa.2011.05.008 (arXiv:0805.3777)
+  type: paper
+  relationship: formalizes
+  note: Maximal complex CP rank of 2 x m x n tensors (5.13) and related 3-tensor maximal rank bounds.
+- title: Tensor rank and entanglement of pure quantum states
+  authors:
+  - Wojciech Bruzda
+  - Shmuel Friedland
+  - Karol Życzkowski
+  location: Linear and Multilinear Algebra, Vol. 72 (2024), arXiv:1912.06854
+  type: paper
+  relationship: formalizes
+  note: Equations (4.9), (4.22), and (4.24) on maximal complex CP rank of 2 x m x n, m x n x n, and near-full m x n x (mn - u) tensors.
+- title: On the maximal multiplicative complexity of a family of bilinear forms
+  authors:
+  - M. D. Atkinson
+  - N. M. Stephens
+  location: Linear Algebra and its Applications, Vol. 27, pp. 1-8 (1979), https://doi.org/10.1016/0024-3795(79)90026-0
+  type: paper
+  relationship: references
+  note: Foundational upper bounds for m x n x n and near-full 3-tensors.
+- title: On the maximal rank of 3-tensors
+  authors:
+  - Toshio Sumi
+  - Mitsuhiro Miyazaki
+  - Toshio Sakata
+  location: Linear and Multilinear Algebra, Vol. 58 (2010), arXiv:0909.2994
+  type: paper
+  relationship: references
+  note: Proposition 4.9(1) establishing the upper bound 5 for 3 x 3 x 3 complex tensors.
+- title: google-deepmind/formal-conjectures (FormalConjectures/Arxiv/0805.3777/TensorRank.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/da9f6a1dcda4660d6cc8ef39a3e896ea1f84fd6b/FormalConjectures/Arxiv/0805.3777/TensorRank.lean
+  type: other
+  relationship: adapts
+  note: "Source of target statements: cprank_le_of_square_slices, isMaxRank_two, isMaxRank_three, and isMaxRank_of_le_min."
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/da9f6a1dcda4660d6cc8ef39a3e896ea1f84fd6b/FormalConjectures/Arxiv/0805.3777/TensorRank.lean
+  relationship: adapts
+  note: Adapted all four maximal rank theorems from upstream commit da9f6a1dcda4660d6cc8ef39a3e896ea1f84fd6b.
+status:
+  scope: Unified Lean 4 formalization by Gemini Neon of four maximal complex CP rank theorems from Arxiv.«0805.3777» (0 sorry in Solution.lean and all MaximalRank/*.lean proof modules; Challenge.lean intentionally retains the sorry placeholders for comparator statement verification).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development
+    tool_setup: Lean 4, Mathlib and Lake
+  notes: Hong Haomiao (@dumbjack) directed the project, established the research selection
+    criteria and maintains the repository. Gemini Neon generated and refined the Lean
+    formalization. The proof was mechanically checked using Lean 4 and Mathlib. No
+    independent human review of the mathematical proof is claimed.
+review:
+  status: agent-reviewed
+  notes: Mechanically checked via Lake build, standalone lean -o re-compilation, axiom
+    checks, and two-way upstream/pp.all alignment checks. No independent human review
+    of the mathematical proof is claimed.
+alignment:
+  namespace: Arxiv.Arxiv0805_3777
+  statements:
+  - name: cprank_le_of_square_slices
+    status: exact
+    note: Exact theorem statement match verified against FormalConjectures/Arxiv/0805.3777/TensorRank.lean
+      at commit da9f6a1dcda4660d6cc8ef39a3e896ea1f84fd6b (namespace canonicalized from
+      Arxiv.«0805.3777» to Arxiv.Arxiv0805_3777 for leanexport canonical identifier compatibility).
+  - name: isMaxRank_two
+    status: exact
+    note: Exact theorem statement match verified against FormalConjectures/Arxiv/0805.3777/TensorRank.lean
+      at commit da9f6a1dcda4660d6cc8ef39a3e896ea1f84fd6b (namespace canonicalized from
+      Arxiv.«0805.3777» to Arxiv.Arxiv0805_3777 for leanexport canonical identifier compatibility).
+  - name: isMaxRank_three
+    status: exact
+    note: Exact theorem statement match verified against FormalConjectures/Arxiv/0805.3777/TensorRank.lean
+      at commit da9f6a1dcda4660d6cc8ef39a3e896ea1f84fd6b (namespace canonicalized from
+      Arxiv.«0805.3777» to Arxiv.Arxiv0805_3777 for leanexport canonical identifier compatibility).
+  - name: isMaxRank_of_le_min
+    status: exact
+    note: Exact theorem statement match verified against FormalConjectures/Arxiv/0805.3777/TensorRank.lean
+      at commit da9f6a1dcda4660d6cc8ef39a3e896ea1f84fd6b (namespace canonicalized from
+      Arxiv.«0805.3777» to Arxiv.Arxiv0805_3777 for leanexport canonical identifier compatibility).

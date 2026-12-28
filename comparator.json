@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Arxiv.Arxiv0805_3777.cprank_le_of_square_slices",
+    "Arxiv.Arxiv0805_3777.isMaxRank_two",
+    "Arxiv.Arxiv0805_3777.isMaxRank_three",
+    "Arxiv.Arxiv0805_3777.isMaxRank_of_le_min"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false,
+  "definition_names": [
+    "Arxiv.Arxiv0805_3777.IsMaxRank"
+  ]
+}
